@@ -2,32 +2,19 @@ name: Probe
 on:
   push:
     branches: [probe/runner-access]
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  probe:
+  slack:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
-    strategy:
-      fail-fast: false
-      matrix:
-        n: [1, 2, 3, 4]
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Status codes
-        run: |
-          for u in https://app.aiwcamp.com/healthz/ https://app.aiwcamp.com/livez/ https://register.aiwcamp.com/ https://team.aiwcamp.com/; do
-            for ua in curl/8 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'; do
-              echo "$(curl -s -m 15 -A "$ua" -o /dev/null -w '%{http_code}' "$u") $u ${ua%% *}"
-            done
-          done
-      - name: Browser
-        working-directory: synthetic
+      - name: Send one test message
         env:
-          BOOT_URL_REGISTRATION: https://register.aiwcamp.com/
+          ENABLED: ${{ secrets.NOTIFICATION_SLACK }}
+          HOOK: ${{ secrets.NOTIFICATION_SLACK_WEBHOOK_URL }}
         run: |
-          timeout 180 npm install --no-audit --no-fund --ignore-scripts
-          timeout 300 npx playwright install chromium
-          node boot-check.mjs --group registration
+          [ -n "$ENABLED" ] || { echo "NOTIFICATION_SLACK is empty"; exit 1; }
+          code=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' \
+            -d '{"text":"Test only, nothing is down: the AIW status page (status.aiwcamp.com) can post alerts here."}' "$HOOK")
+          echo "Slack answered $code"
+          [ "$code" = 200 ]
