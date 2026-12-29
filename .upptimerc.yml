@@ -1,0 +1,35 @@
+owner: TheAPIGuysDev
+repo: aiw-status
+
+sites:
+  - name: AIW Registration
+    url: https://register.aiwcamp.com/
+  - name: AIW Team Portal
+    url: https://team.aiwcamp.com/
+  # Goes straight to the server, because Cloudflare's bot protection turns away
+  # GitHub's machines. AIW_ORIGIN (repo secret) is the server's address. The
+  # certificate can't match a bare address, so it isn't verified here; nothing
+  # private is sent, and tag-monitoring checks the same API with it verified.
+  - name: AIW API
+    url: https://$AIW_ORIGIN/healthz/
+    icon: https://icons.duckduckgo.com/ip3/register.aiwcamp.com.ico
+    headers:
+      - "Host: app.aiwcamp.com"
+    expectedStatusCodes: [200]
+    maxRedirects: 0
+    __dangerous__insecure: true
+    __dangerous__body_down_if_text_missing: '"healthy"'
+
+status-website:
+  cname: status.aiwcamp.com
+  name: Adventures in Writing Status
+  introTitle: Adventures in Writing system status
+  introMessage: Real-time status of the Adventures in Writing Camp registration and staff systems.
+  navbar:
+    - title: Status
+      href: /
+    - title: GitHub
+      href: https://github.com/TheAPIGuysDev/aiw-status
+
+assignees:
+  - brumiser1550
