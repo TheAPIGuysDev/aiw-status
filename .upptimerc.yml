@@ -1,0 +1,37 @@
+owner: TheAPIGuysDev
+repo: aiw-status
+
+sites:
+  # Both front ends are static files on CloudFront. These say the page is being
+  # served, not that the app starts: synthetic/ covers that for registration.
+  - name: AIW Registration
+    url: https://register.aiwcamp.com/
+  - name: AIW Team Portal
+    url: https://team.aiwcamp.com/
+  # Cloudflare answers automated clients on app.aiwcamp.com with a bot challenge
+  # (403). Its allow rule lets a request through when X-Healthcheck-Token matches
+  # the HEALTHCHECK_TOKEN repo secret.
+  - name: AIW API (ping)
+    url: https://app.aiwcamp.com/livez/
+    expectedStatusCodes: [200]
+    headers:
+      - "X-Healthcheck-Token: $HEALTHCHECK_TOKEN"
+  - name: AIW API (readiness)
+    url: https://app.aiwcamp.com/healthz/
+    expectedStatusCodes: [200]
+    headers:
+      - "X-Healthcheck-Token: $HEALTHCHECK_TOKEN"
+
+status-website:
+  cname: status.aiwcamp.com
+  name: Adventures in Writing Status
+  introTitle: Adventures in Writing system status
+  introMessage: Real-time status of Adventures in Writing Camp registration and staff systems.
+  navbar:
+    - title: Status
+      href: /
+    - title: GitHub
+      href: https://github.com/TheAPIGuysDev/aiw-status
+
+assignees:
+  - brumiser1550
