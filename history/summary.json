@@ -1,0 +1,38 @@
+[
+  {
+    "name": "AIW Registration",
+    "url": "https://register.aiwcamp.com/",
+    "icon": "https://icons.duckduckgo.com/ip3/register.aiwcamp.com.ico",
+    "slug": "aiw-registration",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 0,
+    "timeDay": 0,
+    "timeWeek": 0,
+    "timeMonth": 0,
+    "timeYear": 0,
+    "dailyMinutesDown": {}
+  },
+  {
+    "name": "AIW Team Portal",
+    "url": "https://team.aiwcamp.com/",
+    "icon": "https://icons.duckduckgo.com/ip3/team.aiwcamp.com.ico",
+    "slug": "aiw-team-portal",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 0,
+    "timeDay": 0,
+    "timeWeek": 0,
+    "timeMonth": 0,
+    "timeYear": 0,
+    "dailyMinutesDown": {}
+  }
+]
