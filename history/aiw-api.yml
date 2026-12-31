@@ -1,7 +1,7 @@
 url: https://$AIW_ORIGIN/healthz/
 status: up
 code: 200
-responseTime: 113
-lastUpdated: 2026-12-30T23:10:02.058Z
+responseTime: 218
+lastUpdated: 2026-12-31T23:10:08.382Z
 startTime: 2026-12-29T04:40:54.999Z
 generator: Upptime <https://github.com/upptime/upptime>
